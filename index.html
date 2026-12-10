@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <title>Sonora — Music for your moment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Sonora home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 18V14M11 23V9M17 27V5M23 21V11M29 17V15" />
+            </svg>
+          </span>
+          <span>sonora<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="nav-group">
+          <p class="nav-label">MENU</p>
+          <a class="nav-link active" href="#player">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" /></svg>
+            <span>Discover</span>
+          </a>
+          <a class="nav-link" href="#playlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+            <span>Your library</span>
+          </a>
+        </div>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>Good music.<br />Good moments.</p>
+          <span class="note-caption">A little soundtrack for today.</span>
+        </div>
+
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          <span>Made for slow days</span>
+        </div>
+      </aside>
+
+      <section class="main-content" id="player">
+        <header class="topbar">
+          <div class="greeting">
+            <span class="eyebrow">YOUR LITTLE MUSIC CORNER</span>
+            <h1>Find your <span>rhythm.</span></h1>
+          </div>
+          <div class="topbar-date">
+            <span class="date-sun" aria-hidden="true">☼</span>
+            <span>Take it easy today</span>
+          </div>
+        </header>
+
+        <section class="player-card" aria-label="Music player">
+          <div class="card-heading">
+            <span class="section-kicker">NOW PLAYING</span>
+            <button class="more-button" type="button" aria-label="More player options">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+
+          <div class="album-art art-one" id="album-art" role="img" aria-label="Abstract album artwork">
+            <span class="art-sun"></span>
+            <span class="art-hill art-hill-back"></span>
+            <span class="art-hill art-hill-front"></span>
+            <span class="art-label">S O N O R A</span>
+            <span class="art-number">01</span>
+          </div>
+
+          <div class="track-details">
+            <div class="track-copy">
+              <h2 id="song-title">Golden Hour</h2>
+              <p id="song-artist">The Easy Mornings</p>
+            </div>
+            <button class="like-button" id="like-button" type="button" aria-label="Like this song" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" /></svg>
+            </button>
+          </div>
+
+          <div class="progress-section">
+            <input id="progress" class="progress-slider" type="range" min="0" max="100" value="0" aria-label="Song progress" />
+            <div class="time-row">
+              <span id="current-time">0:00</span>
+              <span id="duration">0:00</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="control-button shuffle-button" id="shuffle-button" type="button" aria-label="Shuffle playlist" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4M2 3h2.5a5 5 0 0 1 4 2l7 10a5 5 0 0 0 4 2H22M18 2l4 4-4 4M2 21h2.5a5 5 0 0 0 4-2" /></svg>
+            </button>
+            <button class="control-button" id="previous-button" type="button" aria-label="Previous song">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8zM5 19V5" /></svg>
+            </button>
+            <button class="play-button" id="play-button" type="button" aria-label="Play">
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z" /></svg>
+              <svg class="pause-icon hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z" /></svg>
+            </button>
+            <button class="control-button" id="next-button" type="button" aria-label="Next song">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 4 10 8-10 8zM19 5v14" /></svg>
+            </button>
+            <button class="control-button autoplay-button" id="autoplay-button" type="button" aria-label="Autoplay off" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2M17 3h4v4" /></svg>
+              <span class="autoplay-dot"></span>
+            </button>
+          </div>
+
+          <div class="volume-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+            <input id="volume" class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" />
+            <span class="volume-label">VOLUME</span>
+          </div>
+          <p class="player-message" id="player-message" aria-live="polite"></p>
+        </section>
+
+        <section class="playlist-section" id="playlist" aria-labelledby="playlist-title">
+          <div class="playlist-heading">
+            <div>
+              <span class="section-kicker">MADE FOR THIS MOMENT</span>
+              <h2 id="playlist-title">The slow down <span>playlist</span></h2>
+            </div>
+            <span class="track-count" id="track-count">03 TRACKS</span>
+          </div>
+          <div class="playlist-list" id="playlist-list" role="list"></div>
+        </section>
+
+        <footer class="footer">
+          <span>Let the day unfold.</span>
+          <span class="footer-sparkle" aria-hidden="true">✳</span>
+        </footer>
+      </section>
+    </main>
+
+    <audio id="audio" preload="metadata"></audio>
+  </body>
+</html>
