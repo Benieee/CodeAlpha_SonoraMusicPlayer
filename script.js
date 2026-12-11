@@ -1,3 +1,5 @@
+const scriptBase = new URL(".", document.currentScript.src);
+
 const tracks = [
   {
     title: "Late Night Radio",
@@ -142,7 +144,7 @@ function loadTrack(index) {
   artist.textContent = track.artist;
   albumArt.className = `album-art ${track.artwork}`;
   albumArt.setAttribute("aria-label", `Abstract album artwork for ${track.title}`);
-  audio.src = track.src;
+  audio.src = new URL(track.src, scriptBase).href;
   audio.load();
   progress.value = "0";
   updateSlider(progress);
